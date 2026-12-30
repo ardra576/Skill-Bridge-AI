@@ -1,182 +1,163 @@
-# SKILLBRIDGE AI
+# SkillBridge AI  
 
-> **"Learn Smarter. Identify Skills. Grow Faster."**  
-> *AI-Powered Personalized Learning and Competency Intelligence Platform*  
-> **Hackathon Prototype**
+**An AI-powered personalized learning platform designed to help learners assess their skills, identify learning gaps, and improve through personalized learning support.**  
 
----
+## About the Project  
 
-## 🌟 Project Overview
+SkillBridge AI is a web-based learning platform that aims to make learning more personalized, interactive, and accessible.  
 
-**SkillBridge AI** is an intelligent educational and competency assessment platform engineered to solve the Hackathon problem statement: *"AI enabled learning platform"*.
+The platform combines skill assessments, learning material processing, AI-generated quizzes, progress tracking, and an interactive AI learning chatbot powered by Google Gemini.  
 
-The platform continuously drives a 5-step competency growth cycle:
-```
-PROFILE  ──►  ASSESS  ──►  ANALYZE  ──►  PERSONALIZE  ──►  REASSESS
-```
+It helps learners understand their current knowledge, identify areas where they need improvement, and receive learning support throughout their journey.  
 
-Alongside a multimodal learning material processing pipeline:
-```
-UPLOAD MATERIAL (PDF/PPTX/Notes)
-      │
-      ▼
-AI PROCESSING & CONCEPT EXTRACTION
-      │
-      ▼
-CONTEXTUAL MCQ / QUIZ GENERATION
-      │
-      ▼
-INSTANT EVALUATION & DETAILED EXPLANATIONS
-      │
-      ▼
-PROGRESS & COMPETENCY VELOCITY TRACKING
-```
+## Features  
 
----
+### 1. AI Learning Chatbot  
+An interactive learning assistant powered by the Google Gemini API. Learners can ask questions about subjects and concepts and receive AI-generated explanations to support their understanding.  
 
-## 🚀 Key Features
+### 2. Skill Assessment  
+Allows learners to evaluate their knowledge and understanding through assessments.  
 
-1. **Learner Profiling & Onboarding**: Lightweight profile onboarding with credentials, career track, and technical & soft skills taxonomy.
-2. **AI Competency Assessment**: Diagnostic examinations with customized difficulty levels (Beginner, Medium, Hard) that dynamically recalibrate competency metrics.
-3. **Skill-Gap Diagnostic Analysis**: Tri-level segmentation (**Strong** ≥70%, **Moderate** 50–69%, and **Critical Gaps** <50%) paired with dynamic AI strategic insights.
-4. **Personalized Learning Pathways**: Algorithmic curriculum recommendations directly mapped to detected deficiencies.
-5. **Multimodal Material Ingestion**:
-   - **PDFs**: Full text parsing via `pdf-parse`
-   - **PPTX Slide Decks**: Pure JavaScript slide XML extraction via `adm-zip`
-   - **Lecture Notes & Markdown**: Direct semantic processing
-   - **Web URLs**: Online reference material capture
-6. **Automated Concept Extraction**: Scans materials for structural headings, key themes, and high-frequency terminology.
-7. **Robust AI Quiz Generator (Core Hackathon Feature)**:
-   - Built with strict schema validation (`cleanAIJsonResponse`)
-   - Guarantees 4 distinct options, verified 0-based answer indices, and pedagogical rationale
-   - Resilient against Markdown code fences and formatting anomalies
-   - Interactive single-question stepper with progress indicators
-8. **Automated Quiz Grading & Scorecards**: Instant calculation of correct/wrong answers, performance badges, and option explanations.
-9. **Before-vs-Current Progress Tracking**: Longitudinal delta analysis (`+27% Improvement`) with unlockable milestone badges.
-10. **Dual Mode / Hackathon Demo Mode**: Operates seamlessly with the live **Google Gemini API** or completely offline with high-quality fallback demo data for fail-safe judging demonstrations.
+### 3. Skill-Gap Analysis  
+Identifies areas of strength and topics that may require additional attention based on assessment performance.  
 
----
+### 4. Personalized Learning Recommendations  
+Provides learning suggestions based on learner performance and identified skill gaps.  
 
-## 🛠️ Technology Stack
+### 5. AI Quiz Generation  
+Uses AI to generate quizzes to help learners practice and evaluate their understanding.  
 
-- **Frontend**:
-  - React 18
-  - Vite
-  - React Router DOM v6
-  - Lucide React (modern icon suite)
-  - Custom Vanilla CSS Design System (Deep Navy, glassmorphism, responsive CSS grid/flexbox)
-- **Backend**:
-  - Node.js (v18+)
-  - Express.js
-  - Multer (memory-buffered multipart uploads)
-  - `pdf-parse` (PDF extraction)
-  - `adm-zip` (PPTX slide XML extraction)
-  - CORS, Dotenv
-- **Artificial Intelligence**:
-  - Google Gemini API (`gemini-1.5-flash` / `gemini-2.0-flash`)
-  - Strict JSON schema enforcement with automated 1-time fallback retry
+### 6. Learning Material Processing  
+Supports uploading learning materials such as PDF and PPTX documents for content processing.  
 
----
+### 7. Progress Tracking  
+Helps learners monitor their assessment results, quiz performance, and learning progress.  
 
-## 📁 Project Architecture
+## How It Works  
 
-```
-skillbridge-ai/
-├── package.json                 # Root monorepo configuration
-├── run-dev.js                   # Cross-platform concurrent dev runner
-├── .env.example                 # Environment configuration template
-├── .gitignore
-├── README.md
-│
-├── server/                      # Express Backend
-│   ├── server.js                # Express entry point & middleware
-│   ├── package.json
-│   ├── routes/
-│   │   ├── health.js            # GET /api/health
-│   │   ├── materials.js         # POST /api/process-material
-│   │   ├── quiz.js              # POST /api/generate-quiz, /api/evaluate-quiz
-│   │   ├── assessment.js        # POST /api/generate-assessment
-│   │   └── analysis.js          # POST /api/analyze-skills, /api/recommend-learning
-│   ├── services/
-│   │   ├── geminiService.js     # Gemini REST API caller with retry logic
-│   │   └── materialParser.js    # PDF & PPTX text & topic extractor
-│   ├── utils/
-│   │   ├── jsonCleaner.js       # cleanAIJsonResponse schema validator
-│   │   └── demoData.js          # Hackathon demo & fallback datasets
-│   └── uploads/
-│
-└── client/                      # React + Vite Frontend
-    ├── index.html               # Entry HTML with Outfit/Inter typography
-    ├── package.json
-    ├── vite.config.js           # Vite dev server with /api proxy
-    └── src/
-        ├── index.css            # Deep Navy glassmorphic design system
-        ├── main.jsx
-        ├── App.jsx              # Routes & navigation shell
-        ├── components/          # Navbar, Sidebar, StatCard, SkillMeter, Toast, etc.
-        ├── pages/               # Landing, Setup, Dashboard, Assessment, Quiz, etc.
-        ├── services/api.js      # Client API client with fail-safe error handling
-        ├── utils/storage.js     # Synchronous LocalStorage manager
-        └── data/initialState.js # Realistic Hackathon student demo profile
+SkillBridge AI follows a continuous learning cycle:  
+
+**PROFILE → ASSESS → ANALYZE → PERSONALIZE → REASSESS**  
+
+1. **Profile:** Set up learner information and learning interests.  
+2. **Assess:** Evaluate current knowledge through assessments.  
+3. **Analyze:** Identify strengths and areas that need improvement.  
+4. **Personalize:** Explore learning recommendations and interact with the AI learning chatbot.  
+5. **Reassess:** Continue practicing and monitor learning progress.  
+
+## Technology Stack  
+
+| Component | Technologies   |
+|---|---|  
+| Frontend | React 18, Vite, React Router |  
+| Backend | Node.js, Express |  
+| AI Integration | Google Gemini API |  
+| Document Processing | pdf-parse, adm-zip |  
+| Other Tools | Multer, CORS, dotenv, Lucide React |  
+
+## Project Structure  
+
+```text  
+Skill-Bridge-AI/  
+├── client/  
+│   └── src/  
+│       ├── components/  
+│       ├── pages/  
+│       ├── services/  
+│       ├── utils/  
+│       └── data/  
+├── server/  
+│   ├── routes/  
+│   ├── services/  
+│   ├── utils/  
+│   └── server.js  
+├── .env.example  
+├── .gitignore  
+├── AI_SETUP.md  
+├── package.json  
+├── run-dev.js  
+└── README.md  
 ```
 
----
+## Getting Started  
 
-## ⚡ Quick Start & Installation
+### Prerequisites  
 
-### 1. Install All Dependencies
+- Node.js 18 or later  
+- npm  
+- Google Gemini API key for live AI functionality  
 
-From the root directory:
-```bash
-npm run install:all
-```
-*(Or install separately: `npm install` in root, `cd server && npm install`, `cd ../client && npm install`)*
+### 1. Clone the Repository   
 
-### 2. Environment Configuration (Optional)
+```bash  
+git clone https://github.com/ardra576/Skill-Bridge-AI.git  
+cd Skill-Bridge-AI  
+```  
 
-Create a `.env` file in the root or `server/` directory:
-```env
-PORT=3000
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-> **Note**: If you do not have a Gemini API key yet, **leave it blank**. SkillBridge AI will automatically activate **Demo Mode** with realistic datasets.
+### 2. Install Dependencies  
 
-### 3. Launch Development Server
+```bash  
+npm run install:all  
+```  
 
-Run both client and server concurrently:
-```bash
-npm run dev
-```
+### 3. Configure Environment Variables  
 
-- **Frontend Application**: [http://localhost:5173](http://localhost:5173)
-- **Backend API Service**: [http://localhost:3000](http://localhost:3000)
-- **API Health Check**: [http://localhost:3000/api/health](http://localhost:3000/api/health)
+Create the required environment file and configure your Gemini API key.  
 
----
+Example:  
 
-## 🛡️ Hackathon Demo Mode vs. Live AI Mode
+```env  
+PORT=3000  
+GEMINI_API_KEY=your_gemini_api_key  
+```  
 
-| Capability | Live AI Mode (`GEMINI_API_KEY`) | Demo Mode (Offline / No Key) |
-| :--- | :--- | :--- |
-| **Status Indicator** | Emerald "Live Gemini AI" badge | Violet "Demo Mode Active" badge |
-| **Material Upload** | Real PDF/PPTX text & concept extraction | Real PDF/PPTX text & concept extraction |
-| **Quiz Generation** | Live Gemini flash model with strict JSON cleaning | Realistic curated topic question bank |
-| **Competency Assessment**| Dynamic Gemini test questions | Comprehensive multi-competency exam bank |
-| **Skill Gap Insights** | Generative AI executive analysis | Synthetic diagnostic insight generator |
-| **Stability** | 100% fail-safe (retries & falls back on error) | 100% offline resilient, zero crash guarantee |
+Keep your actual API key private. Never upload it to GitHub.  
 
----
+### 4. Run the Application  
 
-## 🔧 Troubleshooting
+```bash  
+npm run dev  
+```  
 
-- **Port already in use**: Change `PORT=3001` in `server/.env` or kill processes holding port 3000 or 5173.
-- **Vite API connection**: The frontend Vite configuration proxies `/api` to `http://localhost:3000`. Ensure the backend is running.
-- **Clear Demo Data**: Click **Settings** in the sidebar and select **"Clear Demo Data & Reset Application"** to restore factory presets.
+The documented local development addresses are:  
 
-## V12.1 updates
-- Assessment and quiz results now update the same persistent competency matrix, including brand-new topics such as Civil Engineering.
-- New competencies are created automatically when a learner assesses or quizzes a previously unseen topic.
-- Skill Gap, Dashboard and Progress use the updated competency data after each assessment/quiz.
-- Fresh learner defaults no longer contain fabricated completed competency scores, quiz history or learning hours.
-- Existing five recommended pathways open substantive multi-page study PDFs rather than sparse placeholder material.
-- Marking a study module as read continues to add it to Progress and record study time.
+- Frontend: http://localhost:5173  
+- Backend: http://localhost:3000  
+
+## AI Integration  
+
+Google Gemini API powers the AI-related functionality within SkillBridge AI.  
+
+The learning chatbot is designed to support learners by answering subject-related questions and providing explanations of concepts.  
+
+Gemini is also integrated into the platform's AI-based learning features.  
+
+The application includes fallback demo functionality for selected features when live AI services are unavailable.  
+
+## Current Limitations  
+
+- AI-generated questions and explanations may require verification.  
+- Learning recommendations depend on available learner and assessment data.  
+- Live AI functionality requires a valid Gemini API key and API availability.  
+- The project is still under development, and features may change as improvements are made.  
+
+## Future Improvements  
+
+- Expand subject-specific learning support.  
+- Improve personalized learning recommendations.  
+- Enhance chatbot responses and learning interactions.  
+- Improve assessment accuracy and skill-gap analysis.  
+- Add more learning resources and practice materials.  
+- Improve application testing, reliability, and accessibility.  
+
+## Project Status  
+
+SkillBridge AI is an ongoing project. Further development, testing, and improvements are planned.  
+
+## Author  
+
+**Ardra Sudheesh**  
+
+
+
+GitHub: [ardra576](https://github.com/ardra576)  
