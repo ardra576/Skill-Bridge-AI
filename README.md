@@ -111,7 +111,7 @@ PORT=3000
 GEMINI_API_KEY=your_gemini_api_key  
 ```  
 
-Keep your actual API key private. Never upload it to GitHub.  
+
 
 ### 4. Run the Application  
 
